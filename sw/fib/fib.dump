@@ -1,0 +1,26 @@
+
+fib.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00001137          	lui	sp,0x1
+   4:	008000ef          	jal	c <main>
+
+00000008 <halt>:
+   8:	0000006f          	j	8 <halt>
+
+0000000c <main>:
+   c:	10000793          	li	a5,256
+  10:	00100693          	li	a3,1
+  14:	00000713          	li	a4,0
+  18:	13000593          	li	a1,304
+  1c:	00e7a023          	sw	a4,0(a5)
+  20:	00068613          	mv	a2,a3
+  24:	00e686b3          	add	a3,a3,a4
+  28:	00478793          	addi	a5,a5,4
+  2c:	00060713          	mv	a4,a2
+  30:	feb796e3          	bne	a5,a1,1c <main+0x10>
+  34:	00000513          	li	a0,0
+  38:	00008067          	ret
